@@ -1,53 +1,23 @@
-# 🎬 CinemaSearch
-CinemaSearch – A modern React movie search app powered by the OMDb API. Users can search movies, view detailed information, and manage favourites with persistent storage. Built with React, Context API, Tailwind CSS, and Framer Motion for smooth UI and animations.
+# CinemaSearch
 
-# 🎬 CinemaSearch
+CinemaSearch is a React movie finder with title search, a favourites watchlist, and a movie-night picker.
 
-CinemaSearch is a modern movie search web application built using React. It allows users to search for movies, view detailed information, and save their favourite movies with persistent storage.
+[Live demo](https://cinemaasearch.netlify.app/)
 
----
+## Run locally
 
-## 🚀 Features
+Use Node.js 22.12 or later and npm.
 
-- 🔍 Search movies using OMDb API
-- 🎬 View detailed movie information (poster, year, plot)
-- ❤️ Add and remove favourites
-- ⚡ Fast and responsive UI
-- 🎨 Styled with Tailwind CSS
-- ✨ Smooth animations with Framer Motion
+```sh
+npm ci
+npm run dev
+```
 
----
+Open the localhost URL printed by Vite. Use `npm run build` for a production build and `npm run preview` to preview it. The Netlify redirect in `public/_redirects` lets search, favourites, and movie detail URLs open directly.
 
-## 🧠 Concepts Used
+## How it works
 
-- React Hooks (`useState`, `useEffect`, `useContext`, `useCallback`)
-- Custom Hooks (useMovies)
-- React Router (`useParams`, dynamic routing)
-- Context API for global state management
-- API handling & async/await
-- Conditional rendering
-- Component reusability
-
----
-
-## 🛠️ Tech Stack
-
-- React
-- Tailwind CSS
-- Framer Motion
-- OMDb API
-
----
-
-
----
-
-## 🔗 API Used
-
-- OMDb API: https://www.omdbapi.com/
-
----
-
-## 👨‍💻 Author
-
-Built by Hell-Maker07
+- Search by title or choose a curated suggestion. CinemaSearch waits briefly before querying the [OMDb API](https://www.omdbapi.com/) and shows loading, empty-result, and request-error states.
+- Open a result to fetch its details by IMDb ID, including available ratings, genres, runtime, and plot.
+- Save favourites with the heart button. The watchlist is stored in this browser using localStorage and survives refreshes.
+- Choose **Pick a movie for tonight** from Favourites to select a saved movie at random. The picker avoids repeating the previous choice when multiple movies are saved.

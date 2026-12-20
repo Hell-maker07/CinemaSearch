@@ -20,7 +20,9 @@ export default function useMovies(query) {
                     setResult({
                         title,
                         movies: [],
-                        error: error instanceof TypeError || error.name === "TimeoutError"
+                        error: error.message === "Movie not found!"
+                            ? "No results found. Try another title."
+                            : error instanceof TypeError || error.name === "TimeoutError"
                             ? "Could not reach the movie service. Try again in a moment."
                             : error.message,
                     });

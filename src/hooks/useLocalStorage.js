@@ -1,17 +1,22 @@
-import { useState } from "react"
+import { useEffect, useState } from "react";
 
-function useLocalStorage(key, initialValue) {
-  const [value, setValue] = useState(() => {
-    const stored = localStorage.getItem(key)
-    return stored ? JSON.parse(stored) : initialValue
-  })
+export default function useLocalStorage(key, initialValue) {
+    const [value, setValue] = useState(() => {
+        try {
+            const stored = JSON.parse(localStorage.getItem(key));
+            return Array.isArray(stored) ? stored : initialValue;
+        } catch {
+            return initialValue;
+        }
+    });
 
-  const setStoredValue = (newValue) => {
-    setValue(newValue)
-    localStorage.setItem(key, JSON.stringify(newValue))
-  }
+    useEffect(() => {
+        try {
+            localStorage.setItem(key, JSON.stringify(value));
+        } catch {
+            // Keep the current watchlist usable when storage is unavailable.
+        }
+    }, [key, value]);
 
-  return [value, setStoredValue]
+    return [value, setValue];
 }
-
-export default useLocalStorage

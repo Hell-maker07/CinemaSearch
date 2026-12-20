@@ -1,37 +1,33 @@
-import { useFavourites } from "../context/FavouritesContext";
 import { Link } from "react-router-dom";
+import { useFavourites } from "../context/FavouritesContext";
 
-function MovieCard({movie}){
-     const {isFavourite,addFavourite,removeFavourite}=useFavourites()
-     const alreadyFavourited = isFavourite(movie.imdbID)
-     const handleFavourites=()=>{
-        if(alreadyFavourited){
-            removeFavourite(movie.imdbID)
-        }else{
-            addFavourite(movie)
-        }
-     }
-     return(
-        <div className="bg-gray-900 rounded-xl overflow-hidden shadow-lg hover:scale-105 hover:shadow-2xl transition duration-300 cursor-pointer">
-            {movie.Poster!=="N/A"?(
-                <Link to={`/movie/${movie.imdbID}`}>
-                    <img src={movie.Poster} alt={movie.Title} className="w-full h-72 object-contain bg-black"/>
-                </Link>
-                 
-            ):(
-                <div className="w-full h-64 bg-gray-600 flex items-center justify-center text-gray-400">
-                    No Poster
-                </div>
-            )}
+export default function MovieCard({ movie }) {
+    const { isFavourite, addFavourite, removeFavourite } = useFavourites();
+    const saved = isFavourite(movie.imdbID);
+    const hasPoster = movie.Poster && movie.Poster !== "N/A";
 
-            <div className="p-3">
-                <p className="font-semibold text-sm line-clamp-2">{movie.Title}</p>
-                <p className="text-gray-400 text-xs">{movie.Year}</p>
-                <button onClick={handleFavourites} className="mt-2 text-xl hover:scale-125 transition">{alreadyFavourited?"❤️":"🤍"}</button>
+    return (
+        <article className="min-w-0 overflow-hidden rounded-xl bg-gray-900 shadow-lg">
+            <Link to={`/movie/${movie.imdbID}`} className="block hover:text-yellow-400">
+                {hasPoster ? (
+                    <img src={movie.Poster} alt="" loading="lazy" className="aspect-[2/3] w-full object-cover" />
+                ) : (
+                    <div className="grid aspect-[2/3] place-items-center bg-gray-800 text-gray-400">No poster</div>
+                )}
+                <p className="px-3 pt-3 text-sm font-semibold break-words">{movie.Title}</p>
+            </Link>
+            <div className="flex items-center justify-between gap-2 px-3 pb-2">
+                <p className="text-xs text-gray-400">{movie.Year}</p>
+                <button
+                    type="button"
+                    aria-label={`Favourite ${movie.Title}`}
+                    aria-pressed={saved}
+                    onClick={() => saved ? removeFavourite(movie.imdbID) : addFavourite(movie)}
+                    className="min-h-11 min-w-11 text-xl hover:scale-110 transition"
+                >
+                    <span aria-hidden="true">{saved ? "❤️" : "🤍"}</span>
+                </button>
             </div>
-
-        </div>
-     )
+        </article>
+    );
 }
-
-export default MovieCard

@@ -746,7 +746,7 @@
 // Movie Search App Project (CinemaSearch)
 
 import {Routes,Route} from "react-router-dom";
-import { FavouritesProvider } from "./context/FavouritesContext";
+import { FavouritesProvider } from "./context/FavouritesProvider";
 import Navbar from "./components/Navbar";
 import Search from "./pages/Search"
 import Favourites from "./pages/Favourites"
