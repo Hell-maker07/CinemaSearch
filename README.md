@@ -17,7 +17,7 @@ Open the localhost URL printed by Vite. Use `npm run build` for a production bui
 
 ## How it works
 
-- Search by title or choose a curated suggestion. CinemaSearch waits briefly before querying the [OMDb API](https://www.omdbapi.com/) and shows loading, empty-result, and request-error states.
+- Search by title or choose a curated suggestion. CinemaSearch waits briefly before querying the [OMDb API](https://www.omdbapi.com/) and shows loading, empty-result, and request-error states. Title suggestions link directly to movie details. When OMDb has few close matches, CinemaSearch checks the [English Wikipedia title search](https://www.mediawiki.org/wiki/API:Search) for spelling and title variants, then looks them up in OMDb.
 - Open a result to fetch its details by IMDb ID, including available ratings, genres, runtime, and plot.
 - Save favourites with the heart button. The watchlist is stored in this browser using localStorage and survives refreshes.
 - Choose **Pick a movie for tonight** from Favourites to select a saved movie at random. The picker avoids repeating the previous choice when multiple movies are saved.
