@@ -1,33 +1,43 @@
-import { useState,useCallback } from "react";
+import { useEffect, useState } from "react";
+import { fetchFromOmdb } from "../api/omdb";
 
-function useMovies(){
-    const [movies,setMovies]=useState([])
-    const [loading,setLoading]=useState(false)
-    const [error,setError]=useState(null)
-    
-    const searchMovies = useCallback(async(query)=>{
-        try{
-        setLoading(true)
-        setError(null)
-        const response = await fetch(`https://www.omdbapi.com/?s=${query}&apikey=d2166e7a`)
-        const data = await response.json()
-        
-        if(data.Response==="False"){
-            setError(data.Error)
-            setMovies([]) 
-            return
-        }
-        setMovies(data.Search)
-        }catch(err){
-            setError("Something Went Wrong! Try Again")
-        }finally{
-            setLoading(false)
-        }
+export default function useMovies(query) {
+    const title = query.trim();
+    const [result, setResult] = useState(null);
 
-    },[])
-    return {movies,loading,error,searchMovies}
+    useEffect(() => {
+        if (!title) return;
 
-    
+        const controller = new AbortController();
+        const timer = setTimeout(async () => {
+            try {
+                const data = await fetchFromOmdb({ s: title }, controller.signal);
+                if (!controller.signal.aborted) {
+                    setResult({ title, movies: data.Search ?? [], error: null });
+                }
+            } catch (error) {
+                if (!controller.signal.aborted) {
+                    setResult({
+                        title,
+                        movies: [],
+                        error: error instanceof TypeError || error.name === "TimeoutError"
+                            ? "Could not reach the movie service. Try again in a moment."
+                            : error.message,
+                    });
+                }
+            }
+        }, 500);
+
+        return () => {
+            clearTimeout(timer);
+            controller.abort();
+        };
+    }, [title]);
+
+    const current = title && result?.title === title ? result : null;
+    return {
+        movies: current?.movies ?? [],
+        error: current?.error ?? null,
+        loading: Boolean(title) && !current,
+    };
 }
-
-export default useMovies
